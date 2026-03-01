@@ -1,0 +1,29 @@
+#following a simple logic here, I would say this problem is easy
+iterate thorugh the list, if you find a 1, try to find if it is surrounded by land as well.
+once the land is visited, mark it 
+graphs have only two logics, dfs and bfs. As we are using recursion here it is dfs anthe
+
+class Solution:
+    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:
+        if not grid:
+            return 0
+
+        m = len(grid)
+        n = len(grid[0])
+        maxArea = 0
+
+        def calArea(i,j):
+            if(i<0 or j<0 or i>=m or j>=n or grid[i][j]==0):
+                return 0
+            
+            grid[i][j] = 0
+            return(1 + calArea(i+1, j) + calArea(i, j+1) + calArea(i-1, j) + calArea(i, j-1))
+
+        for i in range(0,m):
+            for j in range(0,n):
+                if(grid[i][j] == 1):
+                    area = 0
+                    area = calArea(i,j)
+                    maxArea = max(area, maxArea)
+
+        return maxArea
