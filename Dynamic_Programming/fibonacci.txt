@@ -1,0 +1,25 @@
+###simple iterative approach:
+
+def fibonacci(n):
+    pprev = 0
+    prev = 1
+    for i in range(2, n+1):
+        curr = pprev + prev
+        pprev = prev
+        prev = curr
+    return curr
+
+    ###this is actually a good approach, time complexity 0(n), space 0(1)
+
+    recursive :
+
+    def fibonacci(int n):
+        if i==0 or i==1:
+            return i
+        else:
+            return fibonacci(n-1) + fibonacci(n-2)
+
+    ##this has more time complexity O(n^2) and space complexity is O(n)
+
+
+    ##how to use memorization?? fill this up
